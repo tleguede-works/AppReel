@@ -8,6 +8,7 @@
     "url": "git+https://github.com/tleguede-works/AppReel.git",
     "directory": "cli"
   },
+  "license": "MIT",
   "bugs": "https://github.com/tleguede-works/AppReel/issues",
   "type": "module",
   "bin": {
@@ -26,7 +27,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
-  "license": "UNLICENSED",
   "private": true,
   "dependencies": {
     "@clack/prompts": "^1.9.0",

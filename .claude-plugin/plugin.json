@@ -8,5 +8,12 @@
   },
   "homepage": "https://github.com/tleguede-works/AppReel",
   "repository": "https://github.com/tleguede-works/AppReel",
-  "keywords": ["video", "tutorial", "promo", "playwright", "ffmpeg"]
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "tutorial",
+    "promo",
+    "playwright",
+    "ffmpeg"
+  ]
 }
