@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Séjours Démo</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header><a class="logo" href="/">Séjours Démo</a><nav><a href="/">Accueil</a><a href="/resultats.html">Logements</a></nav></header>
+<div id="cookies" class="banner" role="dialog" aria-label="Cookies">
+  <p>Ce site de démonstration utilise des cookies fictifs.</p>
+  <button type="button" onclick="document.getElementById('cookies').remove()">Accepter</button>
+</div>
+<main>
+  <section class="hero">
+    <h1>Trouvez un séjour qui vous ressemble</h1>
+    <p>Site fictif servant aux tests d'appreel.</p>
+    <form action="/resultats.html" class="search">
+      <label>Destination <input name="ville" /></label>
+      <label>Voyageurs
+        <select name="voyageurs"><option value="1">1</option><option value="2">2</option><option value="4">4</option></select>
+      </label>
+      <button type="submit">Rechercher</button>
+    </form>
+  </section>
+  <section class="grid">
+    <article><div class="ph a"></div><h2>Maison de pêcheur</h2><p>Bord de mer · 120 € / nuit</p></article>
+    <article><div class="ph b"></div><h2>Studio lumineux</h2><p>Centre-ville · 75 € / nuit</p></article>
+    <article><div class="ph c"></div><h2>Cabane en forêt</h2><p>Campagne · 90 € / nuit</p></article>
+  </section>
+</main>
+</body>
+</html>

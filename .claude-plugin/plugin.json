@@ -1,0 +1,12 @@
+{
+  "name": "appreel",
+  "version": "0.1.0",
+  "description": "Génère des vidéos promotionnelles et des tutoriels à partir d'une application web : l'agent écrit le scénario, la CLI filme, double la voix et monte.",
+  "author": {
+    "name": "Komlagan Thibaut Legrand LEGUEDE",
+    "email": "work.tleguede@gmail.com"
+  },
+  "homepage": "https://github.com/tleguede-works/AppReel",
+  "repository": "https://github.com/tleguede-works/AppReel",
+  "keywords": ["video", "tutorial", "promo", "playwright", "ffmpeg"]
+}

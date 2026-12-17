@@ -1,0 +1,9 @@
+node_modules/
+.appreel/
+out/
+*.mp4
+*.webm
+.env
+.env.*
+!.env.example
+dist/

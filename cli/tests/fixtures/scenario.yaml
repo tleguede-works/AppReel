@@ -1,0 +1,42 @@
+# Scénario des tests de bout en bout, joué sur le site local tests/fixtures/site.
+# baseUrl est remplacé par le test (port choisi au lancement).
+video:
+  title: Séjours Démo, test de bout en bout
+  template: promo
+  voice: fr-FR-DeniseNeural
+
+app:
+  baseUrl: http://127.0.0.1:0
+  viewport: { width: 1280, height: 720 }
+  setup:
+    dismiss:
+      - { role: button, name: Accepter }
+
+theme:
+  brandName: Séjours Démo
+  colors: { accent: "#D2405A" }
+
+scenes:
+  - card: title
+    heading: Trouver un séjour en trois gestes.
+    say: Voici comment trouver un séjour.
+
+  - id: recherche
+    chapter: Rechercher
+    steps:
+      - goto: /
+        say: On commence par la destination.
+      - type: { target: { label: Destination }, text: Lisbonne }
+      - select: { target: { label: Voyageurs }, value: "2" }
+        say: Puis le nombre de voyageurs.
+      - click: { role: button, name: Rechercher }
+
+  - id: logement
+    chapter: Choisir un logement
+    steps:
+      - goto: /resultats.html?ville=Lisbonne&voyageurs=2
+      - point: { role: link, name: Studio lumineux }
+        say: Les logements s'affichent avec leur prix.
+      - click: { role: link, name: Maison de pêcheur }
+      - click: { role: button, name: Réserver }
+        say: Un clic suffit pour réserver.

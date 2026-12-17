@@ -1,0 +1,4 @@
+# Journal
+
+- 17/12/2026 · Création du dépôt : squelette, `CLAUDE.md`, `docs/conception.md` (brouillon : CLI en TypeScript, interface selon clig.dev, bibliothèques vérifiées sur npm, exemple Airbnb, tests sur site local). Reste : valider la conception, puis CLI v0.1.
+- 17/12/2026 · CLI v0.1 : `init`, `check`, `build`, `voices`, `doctor` ; voix Edge en cache, tournage calé sur la voix, montage ffmpeg 1080p avec fondus, bandeaux, sous-titres SRT et rapport (images figées, silences). 30 tests (unitaires et bout en bout sur `cli/tests/fixtures/site`), `tsc` sans erreur, audit clig.dev sans échec. Exemple Airbnb produit en environ 2 min 20. Reste : le chemin « fichier verrouillé » n'a pas été déclenché en test ; plugin (v0.3) ; formats 9:16 et 1:1 (v0.2).

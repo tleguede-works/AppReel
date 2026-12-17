@@ -1,0 +1,15 @@
+# Habillage des cartons et des bandeaux. Couleurs au format #RRGGBB.
+brandName: Mon application
+# logo: ./logo.png
+colors:
+  background: "#F7F5F0"
+  surface: "#FFFFFF"
+  text: "#1B1A17"
+  muted: "#5B574F"
+  accent: "#E0484E"
+  onAccent: "#FFFFFF"
+fonts:
+  heading: "Georgia, 'Times New Roman', serif"
+  body: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+  # files:
+  #   - { family: "Ma Police", path: ./fonts/ma-police.woff2 }

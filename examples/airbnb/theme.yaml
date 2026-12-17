@@ -1,0 +1,12 @@
+# Habillage neutre : la vidéo présente appreel, pas la marque du site filmé.
+brandName: appreel
+colors:
+  background: "#F7F5F0"
+  surface: "#FFFFFF"
+  text: "#1B1A17"
+  muted: "#5B574F"
+  accent: "#2F6F5E"
+  onAccent: "#FFFFFF"
+fonts:
+  heading: "Georgia, 'Times New Roman', serif"
+  body: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif"

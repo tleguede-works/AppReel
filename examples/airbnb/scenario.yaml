@@ -1,0 +1,55 @@
+# Exemple appreel : démonstration filmée sur le site public airbnb.fr.
+# Usage interne seulement : ne publiez pas cette vidéo sans l'accord d'Airbnb (docs/conception.md §11).
+# Le site change souvent ; si une étape échoue, `appreel check` dit laquelle et montre l'écran.
+video:
+  title: Trouver un logement à Lisbonne
+  template: promo
+  lang: fr
+  voice: fr-FR-DeniseNeural
+
+app:
+  baseUrl: https://www.airbnb.fr
+  viewport: { width: 1600, height: 900 }
+  locale: fr-FR
+  setup:
+    # Refuse les cookies non essentiels.
+    dismiss:
+      - { role: button, name: Uniquement les cookies nécessaires }
+
+theme: ./theme.yaml
+
+scenes:
+  - card: title
+    heading: Trouver un logement à Lisbonne, en une minute.
+    subheading: Démonstration interne d'appreel sur un site public
+    say: Voyons comment trouver un logement à Lisbonne, en moins d'une minute.
+
+  - id: recherche
+    chapter: Choisir sa destination
+    steps:
+      - goto: /
+      - point: { role: searchbox, name: Destination }
+        say: Tout part de la barre de recherche, en haut de la page d'accueil.
+      - type: { target: { role: searchbox, name: Destination }, text: Lisbonne }
+        say: On saisit la destination,
+      - click: { role: option, name: "Lisbonne, Portugal" }
+        say: puis on choisit la bonne suggestion.
+      - click: { role: button, name: Rechercher }
+
+  - id: resultats
+    chapter: Parcourir les logements
+    steps:
+      - goto: /s/Lisbonne/homes
+      # Les annonces arrivent après le chargement de la page : on attend la première.
+      - waitFor: { role: link, name: "/Appartement/" }
+      - point: { role: heading, name: "/Résultats de recherche/" }
+        say: Plus de mille logements s'affichent, avec leur photo et leur prix.
+      - point: { role: link, name: "/Appartement/" }
+        say: Chaque annonce montre ses photos, ses dates et son prix total.
+      - scroll: { by: 700 }
+        say: On fait défiler pour comparer les offres.
+
+  - card: end
+    heading: Votre application mérite la même vidéo.
+    subheading: Un fichier YAML, une commande, appreel build.
+    say: Votre application mérite la même vidéo. Un fichier, une commande.

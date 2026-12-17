@@ -1,0 +1,35 @@
+# Scénario appreel : vidéo promotionnelle. Format décrit dans docs/conception.md §6.
+# Chaque étape fait une action ; « say » est la phrase dite pendant cette action.
+video:
+  title: "{{title}}"
+  template: promo
+  lang: fr
+  voice: fr-FR-DeniseNeural
+
+app:
+  baseUrl: "{{baseUrl}}"
+  viewport: { width: 1600, height: 900 }
+  setup:
+    # Bannières à fermer si elles apparaissent (cookies, pop-ups).
+    dismiss:
+      - { role: button, name: "/Accepter|Tout accepter|J'accepte/i" }
+
+theme: ./theme.yaml
+
+scenes:
+  - card: title
+    heading: Ce que votre application change, en une phrase.
+    subheading: Une ligne de plus pour donner envie.
+    say: Découvrez comment notre application simplifie votre quotidien.
+
+  - id: accueil
+    chapter: Page d'accueil
+    steps:
+      - goto: /
+        say: Tout commence sur la page d'accueil.
+      - scroll: { by: 500 }
+        say: Les informations essentielles sont visibles d'un coup d'œil.
+
+  - card: end
+    heading: Essayez-la dès aujourd'hui.
+    say: Essayez-la dès aujourd'hui.

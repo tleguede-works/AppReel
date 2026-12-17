@@ -1,0 +1,34 @@
+# Scénario appreel : tutoriel. Format décrit dans docs/conception.md §6.
+# Un chapitre par tâche ; chaque étape montre un geste et le dit.
+video:
+  title: "{{title}}"
+  template: tutorial
+  lang: fr
+  voice: fr-FR-DeniseNeural
+
+app:
+  baseUrl: "{{baseUrl}}"
+  viewport: { width: 1600, height: 900 }
+  setup:
+    dismiss:
+      - { role: button, name: "/Accepter|Tout accepter|J'accepte/i" }
+
+theme: ./theme.yaml
+
+scenes:
+  - card: title
+    heading: Comment faire une tâche précise
+    subheading: Guide pas à pas
+    say: Dans ce guide, nous allons voir comment faire cette tâche, étape par étape.
+
+  - id: premiere-tache
+    chapter: Ouvrir la bonne page
+    steps:
+      - goto: /
+        say: Ouvrez d'abord la page d'accueil.
+      - point: { role: link, name: "/.+/" }
+        say: Repérez ensuite le lien qui mène à la fonction voulue.
+
+  - card: end
+    heading: Vous savez maintenant le faire.
+    say: Vous savez maintenant le faire.
