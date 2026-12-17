@@ -1,6 +1,6 @@
 {
   "name": "appreel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Génère des vidéos promotionnelles et des tutoriels à partir d'une application web : l'agent écrit le scénario, la CLI filme, double la voix et monte.",
   "author": {
     "name": "Komlagan Thibaut Legrand LEGUEDE",

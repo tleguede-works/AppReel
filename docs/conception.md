@@ -25,15 +25,17 @@ Les deux usages partagent la même CLI et diffèrent par un modèle :
 - Sous-titres SRT, rapport de tournage, arrêt net sur erreur.
 - L'exemple `examples/airbnb/` produit une présentation de 60 s environ.
 
-**v0.2 — effets et formats**
+**v0.2 — plugin Claude Code** (fait)
+- Skill `/appreel:video` (entretien, promo ou tutoriel), agents scénariste et relecteur.
+- Lanceur qui installe la CLI pour le plugin ; commandes `inspect` et `frames` pour les agents.
+
+**v0.3 — effets et formats**
 - Zoom de caméra et surbrillance sur l'élément ciblé, bulles d'annotation.
 - Musique de fond atténuée sous la voix.
 - Formats 9:16 et 1:1, vue mobile de l'application.
 - Chapitres, un clip par chapitre, image de couverture.
 - Cache : ne refilmer que les scènes modifiées.
 
-**v0.3 — plugin Claude Code**
-- Skill `/appreel:video` (modes promo et tutoriel), agents scénariste et relecteur.
 
 **Hors périmètre** : applications mobiles natives et logiciels de bureau, avatars et présentateur filmé, éditeur graphique, hébergement des vidéos.
 
@@ -58,10 +60,10 @@ Les deux usages partagent la même CLI et diffèrent par un modèle :
 ```
 appreel/
 ├── .claude-plugin/plugin.json      déclaration du plugin
-├── skills/video/SKILL.md           v0.3 : /appreel:video
+├── skills/video/SKILL.md           /appreel:video
 ├── agents/
-│   ├── scenariste.md               v0.3 : explore l'app, écrit scénario et voix
-│   └── relecteur.md                v0.3 : relit rapport et images
+│   ├── scenariste.md               explore l'app, écrit scénario et voix
+│   └── relecteur.md                relit rapport et images
 ├── cli/                            la CLI appreel (paquet npm)
 │   ├── package.json                bin : appreel
 │   ├── src/
@@ -182,7 +184,7 @@ Versions relevées sur npm le 17/12/2026, à confirmer dans leur documentation �
 
 Fichiers de travail dans `.appreel/`, sorties dans `out/` : `<titre>.mp4`, `<titre>.srt`, `report.json`, `storyboard.png`.
 
-## 10. Plugin (v0.3)
+## 10. Plugin (v0.2)
 
 - **Skill `video`** : demande le type (promo ou tutoriel), l'application et la durée ; fait écrire le scénario ; lance `check` et montre la planche ; corrige ; lance `build` ; fait relire.
 - **Agent scénariste** : parcourt l'application, propose un découpage à valider, puis écrit le scénario et la voix.
@@ -225,3 +227,7 @@ Un site public change sans prévenir et peut bloquer les navigateurs automatisé
 | 17/12/2026 | Chaque scène commence par `goto` et la session passe d'une scène à l'autre | une scène est filmée dans un onglet neuf ; garder cookies et stockage évite de revoir la bannière de consentement ou de se reconnecter |
 | 17/12/2026 | Les `goto` et `waitFor` muets du début d'une scène ne sont pas montrés | une scène ne s'ouvre jamais sur une page à moitié chargée |
 | 17/12/2026 | La vidéo est assemblée dans `.appreel/` puis copiée dans `out/` | sous Windows, une vidéo ouverte dans un lecteur est verrouillée ; le travail n'est pas perdu |
+| 17/12/2026 | Le plugin passe avant les effets et formats (v0.2 au lieu de v0.3) | les personnes visées n'écrivent pas de YAML : sans skill ni agents, le plugin ne leur sert à rien |
+| 17/12/2026 | Lanceur `scripts/appreel.mjs` qui installe la CLI dans `CLAUDE_PLUGIN_DATA` | le plugin livre les sources ; ce dossier survit aux mises à jour, et une empreinte des sources déclenche la réinstallation |
+| 17/12/2026 | Commandes `inspect` et `frames` | le scénariste lit les rôles et noms exacts d'une page au lieu de les deviner ; le relecteur voit la vidéo par une planche horodatée |
+| 17/12/2026 | La skill mène l'entretien, les agents travaillent sans parler à la personne | un sous-agent ne peut pas poser de question : chaque validation passe par la skill |

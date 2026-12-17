@@ -80,16 +80,25 @@ npm link            # rend la commande appreel disponible partout
 appreel doctor      # vérifie Node, ffmpeg, le navigateur et le service de voix
 ```
 
-### Avec Claude Code
+### Avec Claude Code (sans écrire de scénario)
 
-appreel est aussi un plugin Claude Code :
+appreel est aussi un plugin Claude Code. Vous décrivez la vidéo voulue, Claude fait le reste :
 
 ```
 /plugin marketplace add tleguede-works/AppReel
 /plugin install appreel@appreel
 ```
 
-Le plugin ne contient pour l'instant que sa déclaration. La skill qui explore votre application et écrit le scénario à votre place arrive en v0.3.
+Puis, dans votre projet : `/appreel:video`, ou simplement « fais une vidéo de présentation de mon application ».
+
+La skill vous pose quelques questions (type de vidéo, adresse, public, message, parcours à montrer, habillage, voix), puis :
+
+1. l'agent **scénariste** explore l'application et vous propose un découpage, scène par scène, avec le texte de la voix ;
+2. après votre accord, il écrit le scénario et le vérifie ; vous voyez la planche de captures ;
+3. la vidéo est tournée et montée ;
+4. l'agent **relecteur** regarde le résultat, signale les défauts et fait corriger les scènes concernées.
+
+Au premier usage, le plugin installe la CLI dans son dossier de données (1 à 3 minutes). Il faut Node.js 22 et Chrome sur la machine.
 
 ## Utilisation
 
@@ -116,6 +125,8 @@ Les fichiers de travail (enregistrements bruts, captures de `check`, vidéo asse
 | `appreel init [dossier]` | crée un scénario et un thème à partir d'un modèle (`--template promo` ou `tutorial`, `--url`) |
 | `appreel check <scenario>` | joue le scénario sans filmer et produit `storyboard.png` |
 | `appreel build <scenario>` | produit la vidéo ; `--only scene1,scene2` refilme seulement ces scènes, `--out` choisit le dossier |
+| `appreel inspect <adresse>` | liste les éléments d'une page que l'on peut viser (rôle et nom), avec une capture |
+| `appreel frames <vidéo>` | planche d'images horodatées extraites d'une vidéo, pour la relire |
 | `appreel voices --lang fr` | liste les voix disponibles |
 | `appreel doctor` | vérifie les outils nécessaires |
 
@@ -141,7 +152,7 @@ fonts:
 
 ## Limites à connaître
 
-- **Format** : 16:9 seulement. Les formats 9:16 et 1:1 pour les réseaux sociaux, la musique et les zooms sont prévus en v0.2.
+- **Format** : 16:9 seulement. Les formats 9:16 et 1:1 pour les réseaux sociaux, la musique et les zooms sont prévus en v0.3.
 - **Voix** : les voix neuronales d'Edge sont gratuites mais n'ont pas de licence d'usage officielle. Elles conviennent à un usage interne ; pour une vidéo publiée, un service sous contrat (Azure Speech, ElevenLabs…) est plus sûr. La CLI prévoit une interface pour brancher un autre fournisseur.
 - **Connexion Internet** : nécessaire pour la synthèse vocale ; le reste tourne en local.
 - **Sites tiers** : filmer un site qui n'est pas le vôtre, comme dans l'exemple Airbnb, sert à la démonstration. Publier la vidéo demande l'accord de son propriétaire.
@@ -152,6 +163,9 @@ fonts:
 | Dossier | Contenu |
 | --- | --- |
 | `cli/` | la CLI en TypeScript, ses modèles (`templates/`) et ses tests |
+| `skills/video/` | la skill `/appreel:video` et la référence du format de scénario |
+| `agents/` | les sous-agents scénariste et relecteur |
+| `scripts/appreel.mjs` | lanceur qui installe la CLI pour le plugin |
 | `examples/airbnb/` | un scénario complet sur un site public |
 | `.claude-plugin/` | déclaration du plugin et de la marketplace Claude Code |
 | `docs/` | [conception](docs/conception.md) et [journal](docs/journal.md) |
@@ -164,7 +178,7 @@ npm test            # tests unitaires et de bout en bout
 npx tsc --noEmit    # vérification des types
 ```
 
-Les tests de bout en bout filment un petit site local (`cli/tests/fixtures/site/`) et demandent Chrome, ffmpeg et un accès Internet pour la voix ; `APPREEL_SKIP_E2E=1` les saute. Signalez un problème ou proposez une idée dans les [issues](https://github.com/tleguede-works/AppReel/issues).
+Les tests de bout en bout filment un petit site local (`cli/tests/fixtures/site/`) et demandent Chrome, ffmpeg et un accès Internet pour la voix ; `APPREEL_SKIP_E2E=1` les saute. Le guide complet est dans [CONTRIBUTING.md](CONTRIBUTING.md) et l'historique des versions dans [CHANGELOG.md](CHANGELOG.md). Signalez un problème ou proposez une idée dans les [issues](https://github.com/tleguede-works/AppReel/issues).
 
 ## Licence
 

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { gridFor } from "../src/commands/frames.js";
+import { targetableLines } from "../src/commands/inspect.js";
 import { slug } from "../src/commands/shared.js";
 import { toMatcher } from "../src/capture/target.js";
 import { cardClipArgs, clipOffsets, concatArgs, sceneClipArgs } from "../src/render/filters.js";
@@ -103,6 +105,15 @@ describe("rapport", () => {
 });
 
 describe("divers", () => {
+  it("garde de la page les seuls éléments ciblables", () => {
+    const snap = '- banner:\n  - link "Accueil":\n  - paragraph: texte\n  - button "Rechercher"\n  - img "logo"\n  - textbox "Destination"';
+    expect(targetableLines(snap)).toEqual(['  - link "Accueil"', '  - button "Rechercher"', '  - textbox "Destination"']);
+  });
+  it("range les images d'une planche en grille presque carrée", () => {
+    expect(gridFor(12)).toEqual({ cols: 4, rows: 3 });
+    expect(gridFor(1)).toEqual({ cols: 1, rows: 1 });
+    expect(gridFor(10)).toEqual({ cols: 4, rows: 3 });
+  });
   it("transforme /motif/ en expression régulière", () => {
     expect(toMatcher("/Rech/i")).toEqual(/Rech/i);
     expect(toMatcher("Rechercher")).toBe("Rechercher");

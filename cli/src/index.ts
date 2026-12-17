@@ -3,6 +3,8 @@ import pkg from "../package.json" with { type: "json" };
 import { buildCommand } from "./commands/build.js";
 import { checkCommand } from "./commands/check.js";
 import { doctorCommand } from "./commands/doctor.js";
+import { framesCommand } from "./commands/frames.js";
+import { inspectCommand } from "./commands/inspect.js";
 import { initCommand } from "./commands/init.js";
 import type { GlobalOptions, Runtime } from "./commands/shared.js";
 import { voicesCommand } from "./commands/voices.js";
@@ -85,6 +87,27 @@ program
   .option("--no-check", "saute la vérification à blanc avant le tournage")
   .addHelpText("after", examples("appreel build demo/scenario.yaml", "appreel build demo/scenario.yaml --only resultats      refilme une scène, garde les autres", "appreel build demo/scenario.yaml --json | jq .warnings"))
   .action((file: string, opts, cmd: Command) => buildCommand(runtime(cmd), file, opts));
+
+program
+  .command("inspect")
+  .description("liste les éléments ciblables d'une page (rôle et nom), pour écrire un scénario")
+  .argument("<adresse>", "page à inspecter")
+  .option("--width <px>", "largeur de la fenêtre", "1600")
+  .option("--height <px>", "hauteur de la fenêtre", "900")
+  .option("--locale <code>", "langue du navigateur", "fr-FR")
+  .option("--wait <ms>", "attente après le chargement", "2500")
+  .option("-o, --out <fichier>", "capture d'écran (par défaut : .appreel/inspect.png)")
+  .addHelpText("after", examples("appreel inspect http://localhost:3000", "appreel inspect https://exemple.fr/tarifs --json"))
+  .action((url: string, opts, cmd: Command) => inspectCommand(runtime(cmd), url, opts));
+
+program
+  .command("frames")
+  .description("planche d'images extraites d'une vidéo, pour la relire")
+  .argument("<video>", "fichier vidéo")
+  .option("-n, --count <nombre>", "nombre d'images (1 à 36)", "12")
+  .option("-o, --out <fichier>", "image produite (par défaut : <video>-planche.png)")
+  .addHelpText("after", examples("appreel frames demo/out/ma-video.mp4", "appreel frames demo/out/ma-video.mp4 --count 20"))
+  .action((video: string, opts, cmd: Command) => framesCommand(runtime(cmd), video, opts));
 
 program
   .command("voices")

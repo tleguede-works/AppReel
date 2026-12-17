@@ -12,7 +12,7 @@
       "name": "appreel",
       "source": "./",
       "description": "Génère des vidéos promotionnelles et des tutoriels à partir d'une application web.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "Komlagan Thibaut Legrand LEGUEDE",
         "email": "work.tleguede@gmail.com"
