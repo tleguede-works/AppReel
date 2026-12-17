@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="appreel : décrivez votre application en quelques lignes, appreel en fait la vidéo." width="720"></p>
+
 # appreel
 
 **Décrivez votre application en quelques lignes, appreel en fait la vidéo.**
@@ -169,6 +171,7 @@ fonts:
 | `examples/airbnb/` | un scénario complet sur un site public |
 | `.claude-plugin/` | déclaration du plugin et de la marketplace Claude Code |
 | `docs/` | [conception](docs/conception.md) et [journal](docs/journal.md) |
+| `assets/` | logo (SVG et PNG) et bannière ; `banner.html` sert à régénérer la bannière |
 
 ## Contribuer
 

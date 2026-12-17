@@ -4,6 +4,10 @@ Les changements notables d'appreel, de la plus récente à la plus ancienne. Le 
 
 ## [Non publié]
 
+### Ajouté
+
+- Logo et bannière (`assets/`), nom d'affichage du plugin, champs de fiche pour l'annuaire Claude Code.
+
 ## [0.2.0] - 2026-12-17
 
 ### Ajouté

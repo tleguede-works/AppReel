@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>appreel</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0654F"/>
+      <stop offset="1" stop-color="#C7354A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <!-- browser window: title bar with three dots, which also read as film perforations -->
+  <rect x="84" y="96" width="344" height="320" rx="44" fill="#FFF7F0" opacity="0.16"/>
+  <circle cx="132" cy="140" r="13" fill="#FFF7F0"/>
+  <circle cx="172" cy="140" r="13" fill="#FFF7F0" opacity="0.75"/>
+  <circle cx="212" cy="140" r="13" fill="#FFF7F0" opacity="0.5"/>
+  <!-- play button -->
+  <path d="M198 214 L198 350 Q198 368 214 359 L326 294 Q341 284 326 274 L214 205 Q198 196 198 214 Z" fill="#FFF7F0"/>
+  <!-- cursor -->
+  <path d="M300 300 L300 404 L326 378 L346 420 L366 411 L347 370 L384 368 Z" fill="#1B1A17" stroke="#FFF7F0" stroke-width="12" stroke-linejoin="round"/>
+</svg>

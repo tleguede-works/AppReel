@@ -10,6 +10,7 @@
   "plugins": [
     {
       "name": "appreel",
+      "displayName": "appreel · vidéos promo et tutoriels",
       "source": "./",
       "description": "Génère des vidéos promotionnelles et des tutoriels à partir d'une application web.",
       "version": "0.2.0",

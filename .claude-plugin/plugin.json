@@ -1,5 +1,6 @@
 {
   "name": "appreel",
+  "displayName": "appreel · vidéos promo et tutoriels",
   "version": "0.2.0",
   "description": "Génère des vidéos promotionnelles et des tutoriels à partir d'une application web : l'agent écrit le scénario, la CLI filme, double la voix et monte.",
   "author": {
@@ -15,5 +16,8 @@
     "promo",
     "playwright",
     "ffmpeg"
-  ]
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://github.com/tleguede-works/AppReel#readme",
+  "supportUrl": "https://github.com/tleguede-works/AppReel/issues"
 }
