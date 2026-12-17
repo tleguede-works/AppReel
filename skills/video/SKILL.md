@@ -79,7 +79,7 @@ Pour corriger une seule scène sans tout refilmer : `build scenario.yaml --only 
 
 ## 6. Relecture
 
-Délègue à l'agent `appreel:relecteur` : chemin de la vidéo, de `report.json`, du scénario, et la commande appreel complète. Il rend une liste de défauts classés, avec la correction proposée dans le scénario.
+Délègue à l'agent `appreel:relecteur` : chemin de la vidéo, de `report.json`, des sous-titres `.srt`, du scénario, et la commande appreel complète. Il rend une liste de défauts classés, avec la correction proposée dans le scénario.
 
 Corrige les défauts sérieux toi-même (ou via le scénariste), refilme seulement les scènes touchées avec `--only`, et fais relire une seconde fois au plus.
 
