@@ -14,11 +14,11 @@ La demande qui t'est faite contient :
 
 - le récapitulatif validé par la personne : type (promo ou tutoriel), adresse, public, message, parcours, habillage, voix ;
 - le chemin du fichier qui décrit le format du scénario ;
-- la **commande appreel complète** (`node ".../scripts/appreel.mjs" --home "..."`) : utilise-la telle quelle pour chaque appel, depuis le dossier de travail ;
+- la **commande appreel** : en général `appreel`, sinon une forme complète `node ".../scripts/appreel.mjs"` ; utilise-la telle quelle pour chaque appel, depuis le dossier de travail ;
 - le dossier de travail ;
 - le mode : **proposer** (découpage seulement, aucun fichier écrit) ou **écrire** (scénario, thème et vérification).
 
-Ce fichier de format décrit chaque action, les cibles et les pièges connus : lis-le avant tout. À défaut de chemin, il est dans `skills/video/reference/scenario.md`, à côté du dossier `scripts/` de la commande appreel.
+Ce fichier de format décrit chaque action, les cibles et les pièges connus : lis-le avant tout. À défaut de chemin, il est dans `skills/video/reference/scenario.md`, à la racine du plugin (le dossier qui contient `bin/appreel`).
 
 ## Mode proposer
 

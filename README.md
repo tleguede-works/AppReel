@@ -167,7 +167,8 @@ fonts:
 | `cli/` | la CLI en TypeScript, ses modèles (`templates/`) et ses tests |
 | `skills/video/` | la skill `/appreel:video` et la référence du format de scénario |
 | `agents/` | les sous-agents scénariste et relecteur |
-| `scripts/appreel.mjs` | lanceur qui installe la CLI pour le plugin |
+| `bin/` | commande `appreel` fournie par le plugin (lanceurs sh et cmd) |
+| `scripts/appreel.mjs` | installe la CLI à la première utilisation, puis la lance |
 | `examples/airbnb/` | un scénario complet sur un site public |
 | `.claude-plugin/` | déclaration du plugin et de la marketplace Claude Code |
 | `docs/` | [conception](docs/conception.md) et [journal](docs/journal.md) |

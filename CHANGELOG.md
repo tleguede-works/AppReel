@@ -4,9 +4,16 @@ Les changements notables d'appreel, de la plus récente à la plus ancienne. Le 
 
 ## [Non publié]
 
+## [0.2.1] - 2026-12-17
+
 ### Ajouté
 
+- La CLI est un composant du plugin : le dossier `bin/` (lanceurs `appreel` et `appreel.cmd`) met la commande `appreel` à disposition de Claude tant que le plugin est actif, et la fait figurer dans la fiche du plugin.
 - Logo et bannière (`assets/`), nom d'affichage du plugin, champs de fiche pour l'annuaire Claude Code.
+
+### Modifié
+
+- La skill et les agents appellent `appreel` par son nom ; la forme complète `node …/scripts/appreel.mjs` reste en secours.
 
 ## [0.2.0] - 2026-12-17
 
@@ -34,6 +41,7 @@ Les changements notables d'appreel, de la plus récente à la plus ancienne. Le 
 - Manifeste du plugin et marketplace pour Claude Code.
 - Licence MIT.
 
-[Non publié]: https://github.com/tleguede-works/AppReel/compare/v0.2.0...HEAD
+[Non publié]: https://github.com/tleguede-works/AppReel/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/tleguede-works/AppReel/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tleguede-works/AppReel/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tleguede-works/AppReel/releases/tag/v0.1.0

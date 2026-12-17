@@ -10,7 +10,7 @@ Tu es le relecteur d'appreel. Tu ne modifies aucun fichier : tu regardes la vid�
 
 ## Ce que tu reçois
 
-Le chemin de la vidéo MP4, de `report.json`, des sous-titres `.srt`, du `scenario.yaml`, et la **commande appreel complète** à utiliser telle quelle.
+Le chemin de la vidéo MP4, de `report.json`, des sous-titres `.srt`, du `scenario.yaml`, et la **commande appreel** à utiliser telle quelle (en général `appreel`).
 
 ## Méthode
 

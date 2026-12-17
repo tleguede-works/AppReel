@@ -2,20 +2,20 @@
 name: video
 description: Produit une vidéo de présentation (promo) ou un tutoriel filmé d'une application web avec appreel, en interrogeant la personne sur ce qu'elle veut montrer puis en écrivant, vérifiant, tournant et relisant la vidéo à sa place. À utiliser quand quelqu'un veut une vidéo de démo, de présentation, de lancement, un guide vidéo ou un tutoriel de son site ou de son application web, ou veut modifier une vidéo appreel existante.
 argument-hint: "[promo|tutoriel] [adresse de l'application]"
-allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/appreel.mjs" *)
+allowed-tools: Bash(appreel *) Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/appreel.mjs" *)
 ---
 
 # Vidéo appreel
 
 La personne n'écrit ni YAML ni commande : elle décrit ce qu'elle veut, tu fais le reste. Tu mènes un court entretien, tu fais écrire le scénario, tu le vérifies, tu tournes, tu fais relire, et tu livres une vidéo.
 
-La commande appreel, dans tout ce qui suit :
+Le plugin met la commande `appreel` à disposition : `appreel <commande>`, lancée depuis le dossier de la vidéo. Au premier appel, elle installe la CLI (1 à 3 minutes) : préviens la personne.
+
+Si le shell répond que `appreel` est introuvable, utilise à la place, partout, la forme complète :
 
 ```
-node "${CLAUDE_PLUGIN_ROOT}/scripts/appreel.mjs" --home "${CLAUDE_PLUGIN_DATA}" <commande>
+node "${CLAUDE_PLUGIN_ROOT}/scripts/appreel.mjs" <commande>
 ```
-
-Écris-la toujours en entier : c'est ce qui la dispense de demande d'autorisation. Lance-la depuis le dossier de la vidéo. Au premier appel, elle installe la CLI (1 à 3 minutes) : préviens la personne.
 
 Le format du scénario, les actions et les pièges connus sont dans [reference/scenario.md](reference/scenario.md). Lis-le avant d'écrire ou de corriger un scénario.
 
@@ -53,7 +53,7 @@ Récapitule en quelques lignes (type, adresse, public, message, parcours, habill
 
 ## 3. Découpage
 
-Délègue à l'agent `appreel:scenariste` l'exploration et la proposition de découpage. Donne-lui : le récapitulatif validé, la commande appreel complète ci-dessus, le chemin du format (`${CLAUDE_PLUGIN_ROOT}/skills/video/reference/scenario.md`), le dossier de travail (`videos/<nom-court>/` dans le projet, ou le dossier courant s'il n'y a pas de projet), et la consigne de **proposer seulement**, sans écrire de fichier.
+Délègue à l'agent `appreel:scenariste` l'exploration et la proposition de découpage. Donne-lui : le récapitulatif validé, la commande appreel à utiliser (`appreel`, ou la forme complète si tu as dû t'en servir), le chemin du format (`${CLAUDE_PLUGIN_ROOT}/skills/video/reference/scenario.md`), le dossier de travail (`videos/<nom-court>/` dans le projet, ou le dossier courant s'il n'y a pas de projet), et la consigne de **proposer seulement**, sans écrire de fichier.
 
 Montre à la personne le découpage rendu, sous forme lisible : chaque scène avec ce qu'on voit et ce que dit la voix, et la durée estimée. Intègre ses retours. Ne passe à la suite qu'avec son accord.
 
@@ -79,7 +79,7 @@ Pour corriger une seule scène sans tout refilmer : `build scenario.yaml --only 
 
 ## 6. Relecture
 
-Délègue à l'agent `appreel:relecteur` : chemin de la vidéo, de `report.json`, des sous-titres `.srt`, du scénario, et la commande appreel complète. Il rend une liste de défauts classés, avec la correction proposée dans le scénario.
+Délègue à l'agent `appreel:relecteur` : chemin de la vidéo, de `report.json`, des sous-titres `.srt`, du scénario, et la commande appreel à utiliser. Il rend une liste de défauts classés, avec la correction proposée dans le scénario.
 
 Corrige les défauts sérieux toi-même (ou via le scénariste), refilme seulement les scènes touchées avec `--only`, et fais relire une seconde fois au plus.
 
