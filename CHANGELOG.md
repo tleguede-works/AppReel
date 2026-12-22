@@ -2,7 +2,7 @@
 
 Les changements notables d'appreel, de la plus récente à la plus ancienne. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et les numéros de version suivent [la gestion sémantique de version](https://semver.org/lang/fr/) : tant que la version commence par 0, le format du scénario peut encore changer d'une version mineure à l'autre.
 
-## [Non publié]
+## [0.3.0] - 2026-12-22
 
 ### Ajouté
 
@@ -58,7 +58,7 @@ Les changements notables d'appreel, de la plus récente à la plus ancienne. Le 
 - Manifeste du plugin et marketplace pour Claude Code.
 - Licence MIT.
 
-[Non publié]: https://github.com/tleguede-works/AppReel/compare/v0.2.1...HEAD
+[0.3.0]: https://github.com/tleguede-works/AppReel/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/tleguede-works/AppReel/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tleguede-works/AppReel/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tleguede-works/AppReel/releases/tag/v0.1.0
