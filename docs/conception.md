@@ -29,9 +29,24 @@ Les deux usages partagent la même CLI et diffèrent par un modèle :
 - Skill `/appreel:video` (entretien, promo ou tutoriel), agents scénariste et relecteur.
 - Lanceur qui installe la CLI pour le plugin ; commandes `inspect` et `frames` pour les agents.
 
-**v0.3 — effets et formats**
-- Zoom de caméra et surbrillance sur l'élément ciblé, bulles d'annotation.
-- Musique de fond atténuée sous la voix.
+**v0.3 — une vidéo qui paraît montée à la main** (fait le 22/12/2026)
+
+Constat sur l'exemple Airbnb (22/12/2026) : source floue et saccadée (enregistreur de Playwright, VP9 à 25 i/s, 1 Mbit/s, agrandi en 1080p), page entière toujours à plat, curseur en ligne droite, cartons fixes, un seul fondu, pas de musique. Les chantiers, dans l'ordre :
+
+1. **Capture nette et fluide** : images prises par le navigateur lui-même (screencast du protocole Chrome DevTools) à leur instant réel, en résolution double (`app.scale`, 2 par défaut), réassemblées à 30 i/s à débit constant.
+2. **Caméra automatique** : zoom doux vers la zone de l'action, déduit de la chronologie (cible, position) ; l'auteur peut le forcer ou l'interdire par étape (`zoom`).
+3. **Habillage** : l'application dans une fenêtre aux coins arrondis et ombrée, posée sur un fond aux couleurs du thème.
+4. **Curseur humain** : flèche, trajectoire courbe qui ralentit à l'arrivée, survol avant le clic, frappe à rythme irrégulier mais reproductible (graine fixe).
+5. **Cartons animés** : titre, chapitre et fin en HTML/CSS animé (animations CSS dont le compositeur fixe l'instant), rendus image par image par Playwright.
+6. **Transitions variées** : glissé, poussé, zoom, choisies par le modèle (promo vive, tutoriel sobre) ; `transition:` sur une scène pour forcer.
+7. **Son** : musique de fond composée par la CLI (ou fichier du thème), baissée sous la voix et effacée à la fin ; bruitages de clic, de frappe et de transition.
+
+Les chantiers 2 à 5 partagent un **compositeur** : une page HTML de 1920×1080 où l'image brute du navigateur est posée dans la fenêtre, la caméra appliquée en transformation CSS et le curseur dessiné ; Playwright la capture image par image à 60 i/s. Les images identiques qui se suivent ne sont capturées qu'une fois.
+
+Chaque chantier se déduit du scénario sans durée saisie à la main et reste déterministe.
+
+**v0.4 — formats et chapitres**
+- Surbrillance de l'élément ciblé, bulles d'annotation.
 - Formats 9:16 et 1:1, vue mobile de l'application.
 - Chapitres, un clip par chapitre, image de couverture.
 - Cache : ne refilmer que les scènes modifiées.
@@ -71,10 +86,11 @@ appreel/
 │   │   ├── commands/               une sous-commande par fichier : init, check, build, voices, doctor
 │   │   ├── scenario/               schema.ts (zod), load.ts (YAML + erreurs avec ligne), timing.ts
 │   │   ├── voice/                  provider.ts (interface), edge.ts, cache.ts
-│   │   ├── capture/                browser.ts, setup.ts (cookies, réponses simulées), steps.ts,
-│   │   │                           cursor.ts (curseur injecté), timeline.ts
-│   │   ├── render/                 filters.ts (graphes ffmpeg, fonctions pures), ffmpeg.ts (exécution),
-│   │   │                           cards.ts (HTML → PNG), subtitles.ts
+│   │   ├── capture/                browser.ts, scene.ts, steps.ts, target.ts,
+│   │   │                           screencast.ts (images du navigateur), human.ts (gestes, pur)
+│   │   ├── render/                 filters.ts (graphes ffmpeg, pur), ffmpeg.ts (exécution), camera.ts (pur),
+│   │   │                           stage.ts (pages HTML filmées), compositor.ts, style.ts, compose.ts, subtitles.ts
+│   │   ├── audio/                  synth.ts (musique et bruitages, pur)
 │   │   ├── report/                 report.ts, storyboard.ts, freeze.ts (détection d'images figées)
 │   │   ├── ui/                     output.ts (stdout/stderr, couleurs, TTY), progress.ts, errors.ts
 │   │   └── config.ts               fusion options > variables d'environnement > scénario > config utilisateur
@@ -121,7 +137,7 @@ scenes:
       - click: { role: button, name: /Rechercher/ }
 ```
 
-**Étapes v0.1** : `goto`, `click`, `point` (le curseur va sur l'élément sans cliquer), `type`, `select`, `scroll` (`{ to: <cible> }` ou `{ by: <pixels> }`), `waitFor`. **v0.2** : `zoom`, `highlight`, `note`.
+**Étapes v0.1** : `goto`, `click`, `point` (le curseur va sur l'élément sans cliquer), `type`, `select`, `scroll` (`{ to: <cible> }` ou `{ by: <pixels> }`), `waitFor`. **v0.3** : option `zoom` d'une étape ; `transition` d'une scène. **v0.4** : `highlight`, `note`.
 
 **Cible** : `{ role, name }`, `{ label }` ou `{ text }`, où un nom entre `/…/` est une expression régulière ; option `nth` quand plusieurs éléments correspondent.
 
@@ -179,8 +195,8 @@ Versions relevées sur npm le 17/12/2026, à confirmer dans leur documentation �
 
 1. **Voix** : une piste par phrase, durée mesurée, mise en cache par texte et voix.
 2. **Vérification à blanc** : parcourt les scènes sans filmer, vérifie chaque cible, produit `storyboard.png`.
-3. **Tournage** : un contexte Playwright par scène, curseur visible, chronologie des étapes (instant, cible, position à l'écran) écrite à côté de la vidéo.
-4. **Montage** : voix posée sur la chronologie, bandeaux, cartons, fondus enchaînés, normalisation à −16 LUFS, sous-titres.
+3. **Tournage** : un contexte Playwright par scène, curseur visible ; les images du navigateur sont reçues avec leur instant et réassemblées à 30 i/s ; chronologie des étapes (instant, cible, position à l'écran) écrite à côté.
+4. **Montage** : chaque scène est composée image par image (fenêtre, caméra, curseur, bandeau ; cartons animés), sa voix posée sur la chronologie ; puis transitions, musique baissée sous la voix, bruitages, fondus d'ouverture et de fin, normalisation à −16 LUFS, sous-titres.
 
 Fichiers de travail dans `.appreel/`, sorties dans `out/` : `<titre>.mp4`, `<titre>.srt`, `report.json`, `storyboard.png`.
 
@@ -231,3 +247,13 @@ Un site public change sans prévenir et peut bloquer les navigateurs automatisé
 | 17/12/2026 | Lanceur `scripts/appreel.mjs` qui installe la CLI dans `CLAUDE_PLUGIN_DATA` | le plugin livre les sources ; ce dossier survit aux mises à jour, et une empreinte des sources déclenche la réinstallation |
 | 17/12/2026 | Commandes `inspect` et `frames` | le scénariste lit les rôles et noms exacts d'une page au lieu de les deviner ; le relecteur voit la vidéo par une planche horodatée |
 | 17/12/2026 | La skill mène l'entretien, les agents travaillent sans parler à la personne | un sous-agent ne peut pas poser de question : chaque validation passe par la skill |
+| 22/12/2026 | v0.3 recentrée sur la qualité perçue ; formats et chapitres repoussés en v0.4 | une vidéo floue, à plat et muette ne sert ni la promo ni le tutoriel, quel que soit son format |
+| 22/12/2026 | Toujours pas de Remotion : cartons animés en HTML/CSS rendus image par image par Playwright, montage ffmpeg | gratuit quelle que soit la taille de l'équipe, déterministe, réutilise le thème HTML/CSS existant |
+| 22/12/2026 | Animations CSS pilotées par l'API Web Animations, sans GSAP | standard du navigateur : aucune dépendance ni licence à vérifier ; `currentTime` fixé à chaque image rend le rendu déterministe |
+| 22/12/2026 | Caméra, fenêtre et curseur composés dans une page HTML, pas par les filtres ffmpeg | `crop` et `zoompan` de ffmpeg arrondissent au pixel : un zoom lent tremble. Une transformation CSS est sous-pixel et l'ombre, les coins arrondis et le curseur viennent avec |
+| 22/12/2026 | Compositeur par capture d'écran Playwright, pas par screencast | mesuré : le screencast livre souvent l'image précédente (103 images fausses sur 120), la capture d'écran est toujours juste ; 4 pages en parallèle et les images répétées capturées une seule fois compensent sa lenteur (environ 90 ms par image) |
+| 22/12/2026 | Curseur dessiné au montage à partir des gestes enregistrés | le mouvement est parfait à 60 i/s quelle que soit la cadence de capture ; la vraie souris suit le même chemin, donc les effets de survol de la page restent filmés |
+| 22/12/2026 | Tournage dans un second navigateur lancé avec `--force-device-scale-factor` | mesuré : Chrome sans fenêtre envoie des images à 1 px par px CSS quel que soit `deviceScaleFactor` ; seul ce drapeau donne la double résolution |
+| 22/12/2026 | Sortie à 60 i/s | caméra et curseur sont calculés à chaque image : 60 i/s les rend aussi fluides qu'un enregistrement d'écran de démonstration ; la page elle-même est capturée à 25-50 i/s |
+| 22/12/2026 | Capture par le screencast du protocole Chrome DevTools au lieu de l'enregistreur de Playwright | l'enregistreur fixe 25 i/s et un débit bas ; le screencast donne chaque image en JPEG de qualité choisie avec son instant, en résolution double pour zoomer sans flou |
+| 22/12/2026 | Musique : composée par la CLI (`music.track: auto`), ou fichier désigné par le thème | aucun morceau à télécharger, à redistribuer ni à vérifier : la piste est synthétisée, reproductible et à la durée exacte de la vidéo. Remplace l'idée de morceaux CC0 livrés |

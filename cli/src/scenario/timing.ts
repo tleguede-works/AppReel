@@ -17,17 +17,19 @@ export type Pacing = {
   leadMs: number;
   /** Kept after the last step of a scene. */
   tailMs: number;
-  /** Typing delay per character. */
+  /** Typing delay per character, on average. */
   typeDelayMs: number;
+  /** Rest on an element before clicking it. */
+  hoverMs: number;
 };
 
 export const PACING: Record<Template, Pacing> = {
-  promo: { gapMs: 250, stepMs: 700, cursorMs: 550, leadMs: 500, tailMs: 700, typeDelayMs: 45 },
-  tutorial: { gapMs: 500, stepMs: 1200, cursorMs: 750, leadMs: 600, tailMs: 1200, typeDelayMs: 70 },
+  promo: { gapMs: 250, stepMs: 700, cursorMs: 650, leadMs: 500, tailMs: 700, typeDelayMs: 55, hoverMs: 160 },
+  tutorial: { gapMs: 500, stepMs: 1200, cursorMs: 850, leadMs: 600, tailMs: 1200, typeDelayMs: 80, hoverMs: 280 },
 };
 
-/** Cross-fade between scenes, in seconds. */
-export const XFADE_S = 0.45;
+/** Transition between scenes, in seconds: as long as the shortest lead, so a phrase never starts inside it. */
+export const XFADE_S = 0.5;
 
 /** How long to keep waiting after the action ended, so the step lasts as long as its phrase. */
 export function remainingHoldMs(p: Pacing, phraseMs: number | undefined, elapsedMs: number): number {
@@ -45,6 +47,18 @@ export function cardDurationMs(p: Pacing, phraseMs: number | undefined): number 
 export function sceneWindow(p: Pacing, firstStartMs: number, lastEndMs: number): { startMs: number; endMs: number } {
   const startMs = Math.max(0, firstStartMs - p.leadMs);
   return { startMs, endMs: lastEndMs + p.tailMs };
+}
+
+/** How long a scene lasts after a closing silent click: the ripple is seen, then the transition leaves. */
+export const CLOSING_CLICK_MS = 700;
+
+/**
+ * End of a scene. A scene that ends on a silent click (« Rechercher ») usually opens another page:
+ * it is cut shortly after the click, so the transition hides the next page loading. Pure.
+ */
+export function sceneEndMs(windowEndMs: number, last: { kind: string; phraseKey?: string; startMs: number }, lastClickMs?: number): number {
+  if (last.kind !== "click" || last.phraseKey || lastClickMs === undefined || lastClickMs < last.startMs) return windowEndMs;
+  return Math.min(windowEndMs, lastClickMs + CLOSING_CLICK_MS);
 }
 
 /**

@@ -1,6 +1,6 @@
 {
   "name": "appreel",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Produit des vidéos de présentation et des tutoriels à partir d'une application web.",
   "author": "Komlagan Thibaut Legrand LEGUEDE <work.tleguede@gmail.com>",
   "repository": {
@@ -25,7 +25,8 @@
     "dev": "tsx src/index.ts",
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "demo": "tsx tests/demo.ts"
   },
   "private": true,
   "dependencies": {

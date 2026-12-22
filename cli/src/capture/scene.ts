@@ -1,13 +1,14 @@
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Browser, BrowserContext } from "playwright";
 import { describeTarget, phraseKey, type Action, type AppScene, type Scenario } from "../scenario/model.js";
 import { PACING, remainingHoldMs } from "../scenario/timing.js";
 import { AppError, ExitCode } from "../ui/errors.js";
-import { cursorScript } from "./cursor.js";
-import { perform, prepare, type Box, type Mode, type StepContext } from "./steps.js";
+import { seeded } from "./human.js";
+import { startScreencast, type Frame, type Screencast } from "./screencast.js";
+import { perform, prepare, type Box, type Gestures, type Mode, type StepContext } from "./steps.js";
 
-export type StepEvent = { index: number; kind: Action["kind"]; phraseKey?: string; startMs: number; endMs: number; box?: Box };
+export type StepEvent = { index: number; kind: Action["kind"]; phraseKey?: string; startMs: number; endMs: number; box?: Box; zoom?: boolean | number };
 
 /** Browser state carried from one scene to the next, so a consent or a login given once holds. */
 export type Session = { state?: Awaited<ReturnType<BrowserContext["storageState"]>> };
@@ -15,7 +16,11 @@ export type Session = { state?: Awaited<ReturnType<BrowserContext["storageState"
 /** What one scene produced: the timeline of its steps and, when recording, the raw video. */
 export type Take = {
   sceneId: string;
-  video?: string;
+  /** Record mode: folder of the frames the browser painted, and each frame's instant since the take began. */
+  framesDir?: string;
+  frames?: Frame[];
+  /** Record mode: what the hand did, to draw the cursor and place the sounds. */
+  gestures?: Gestures;
   viewport: { width: number; height: number };
   events: StepEvent[];
   screenshots: { step: number; file: string }[];
@@ -35,19 +40,20 @@ const RECORD_TIMEOUT_MS = 15000;
 export async function takeScene(browser: Browser, scenario: Scenario, scene: AppScene, opts: TakeOptions): Promise<Take> {
   const { app, video } = scenario;
   const pacing = PACING[video.template];
-  const recordDir = path.join(opts.dir, "raw", `${scene.id}.tmp`);
+  const framesDir = path.join(opts.dir, "raw", scene.id);
   const context = await browser.newContext({
     viewport: app.viewport,
-    deviceScaleFactor: 1,
+    // Recorded at a higher density so the camera can zoom without blur; checks stay at 1 for speed.
+    deviceScaleFactor: opts.mode === "record" ? app.scale : 1,
     locale: app.locale ?? video.lang,
-    recordVideo: opts.mode === "record" ? { dir: recordDir, size: app.viewport } : undefined,
     storageState: opts.session?.state,
   });
   if (app.setup.cookies.length) await context.addCookies(app.setup.cookies);
-  if (opts.mode === "record") await context.addInitScript(cursorScript(scenario.theme.colors.accent, pacing.cursorMs));
   const page = await context.newPage();
   const t0 = performance.now();
   const now = () => Math.round(performance.now() - t0);
+  let screencast: Screencast | undefined;
+  if (opts.mode === "record") screencast = await startScreencast(page, framesDir, performance.timeOrigin + t0, { width: app.viewport.width * app.scale, height: app.viewport.height * app.scale });
   page.setDefaultTimeout(opts.mode === "check" ? CHECK_TIMEOUT_MS : RECORD_TIMEOUT_MS);
   const ctx: StepContext = {
     page,
@@ -56,10 +62,16 @@ export async function takeScene(browser: Browser, scenario: Scenario, scene: App
     baseUrl: app.baseUrl,
     timeoutMs: opts.mode === "check" ? CHECK_TIMEOUT_MS : RECORD_TIMEOUT_MS,
     dismiss: app.setup.dismiss,
+    now,
+    rand: seeded(`${scene.id}:${video.title}`),
+    pointer: { x: Math.round(app.viewport.width * 0.56), y: Math.round(app.viewport.height * 0.62) },
+    gestures: { start: { x: 0, y: 0 }, moves: [], clicks: [], keys: [], scrolls: [] },
   };
-  await page.mouse.move(app.viewport.width * 0.55, app.viewport.height * 0.55);
+  ctx.gestures.start = ctx.pointer;
+  await page.mouse.move(ctx.pointer.x, ctx.pointer.y);
 
   const events: StepEvent[] = [];
+  let frames: Frame[] = [];
   const screenshots: Take["screenshots"] = [];
   const shotsDir = path.join(opts.dir, "check");
   await mkdir(shotsDir, { recursive: true });
@@ -77,7 +89,7 @@ export async function takeScene(browser: Browser, scenario: Scenario, scene: App
         if (opts.mode === "record") {
           await page.waitForTimeout(remainingHoldMs(pacing, key ? opts.phraseMs(key) : undefined, now() - startMs));
         }
-        events.push({ index: step.index, kind: step.action.kind, phraseKey: key, startMs, endMs: now(), box });
+        events.push({ index: step.index, kind: step.action.kind, phraseKey: key, startMs, endMs: now(), box, zoom: step.zoom });
       } catch (error) {
         if (opts.signal?.aborted) throw error;
         const shot = path.join(shotsDir, `${scene.id}-${step.index + 1}-erreur.png`);
@@ -93,18 +105,17 @@ export async function takeScene(browser: Browser, scenario: Scenario, scene: App
     if (opts.mode === "record") await page.waitForTimeout(pacing.tailMs + 300);
     if (opts.session) opts.session.state = await context.storageState();
   } finally {
+    frames = (await screencast?.stop().catch(() => [])) ?? [];
     await context.close();
   }
 
-  let videoFile: string | undefined;
-  if (opts.mode === "record") {
-    const recorded = await page.video()?.path();
-    if (!recorded) throw new AppError(ExitCode.Unexpected, `La scène « ${scene.id} » n'a produit aucune vidéo.`);
-    videoFile = path.join(opts.dir, "raw", `${scene.id}.webm`);
-    await rename(recorded, videoFile);
-    await rm(recordDir, { recursive: true, force: true });
+  if (opts.mode === "record" && frames.length === 0) {
+    throw new AppError(ExitCode.Unexpected, `La scène « ${scene.id} » n'a produit aucune image.`, "Relancez avec --debug ; si cela persiste, essayez un autre navigateur via APPREEL_BROWSER.");
   }
-  const take: Take = { sceneId: scene.id, video: videoFile, viewport: app.viewport, events, screenshots };
+  const take: Take =
+    opts.mode === "record"
+      ? { sceneId: scene.id, framesDir, frames: frames.sort((a, b) => a.atMs - b.atMs), gestures: ctx.gestures, viewport: app.viewport, events, screenshots }
+      : { sceneId: scene.id, viewport: app.viewport, events, screenshots };
   if (opts.mode === "record") await writeFile(path.join(opts.dir, "raw", `${scene.id}.json`), JSON.stringify(take, null, 2));
   return take;
 }

@@ -37,7 +37,7 @@ Pour un ordre de grandeur, l'exemple fourni produit une vidéo de 37 s en 2 min 
 
 1. **Vous écrivez le scénario** : des scènes, et dans chaque scène des gestes (ouvrir une page, cliquer, saisir, faire défiler) accompagnés d'une phrase.
 2. **`appreel check` le vérifie sans filmer** : chaque élément visé doit exister. Vous obtenez une planche de captures étape par étape, et l'endroit exact d'une erreur.
-3. **`appreel build` produit la vidéo** : synthèse de la voix, tournage calé sur la durée de chaque phrase, montage avec ffmpeg.
+3. **`appreel build` produit la vidéo** : synthèse de la voix, tournage calé sur la durée de chaque phrase, puis montage comme le ferait un monteur : l'application dans une fenêtre de navigateur, une caméra qui s'approche de chaque geste, un curseur au mouvement humain, des cartons animés, des transitions, une musique de fond qui se baisse sous la voix et les bruits de clic et de frappe. 1080p à 60 images/s.
 
 Un scénario ressemble à ceci :
 
@@ -154,7 +154,8 @@ fonts:
 
 ## Limites à connaître
 
-- **Format** : 16:9 seulement. Les formats 9:16 et 1:1 pour les réseaux sociaux, la musique et les zooms sont prévus en v0.3.
+- **Format** : 16:9 seulement. Les formats 9:16 et 1:1 pour les réseaux sociaux sont prévus en v0.4.
+- **Musique** : la piste `auto` est composée par appreel (synthèse, sans échantillon ni licence). Pour une autre ambiance, donnez un fichier dont vous avez les droits dans `music.track` du thème.
 - **Voix** : les voix neuronales d'Edge sont gratuites mais n'ont pas de licence d'usage officielle. Elles conviennent à un usage interne ; pour une vidéo publiée, un service sous contrat (Azure Speech, ElevenLabs…) est plus sûr. La CLI prévoit une interface pour brancher un autre fournisseur.
 - **Connexion Internet** : nécessaire pour la synthèse vocale ; le reste tourne en local.
 - **Sites tiers** : filmer un site qui n'est pas le vôtre, comme dans l'exemple Airbnb, sert à la démonstration. Publier la vidéo demande l'accord de son propriétaire.

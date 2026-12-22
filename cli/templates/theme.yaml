@@ -1,4 +1,4 @@
-# Habillage des cartons et des bandeaux. Couleurs au format #RRGGBB.
+# Habillage des cartons, des bandeaux, de la fenêtre et du son. Couleurs au format #RRGGBB.
 brandName: Mon application
 # logo: ./logo.png
 colors:
@@ -13,3 +13,11 @@ fonts:
   body: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
   # files:
   #   - { family: "Ma Police", path: ./fonts/ma-police.woff2 }
+# Fenêtre autour de l'application : browser, plain ou none.
+window: browser
+# Musique : auto (composée par appreel pour la vidéo), none, ou un fichier audio dont vous avez les droits.
+music:
+  track: auto
+  volume: 1
+# Clics, frappes et souffles de transition.
+sounds: true

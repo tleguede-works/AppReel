@@ -5,7 +5,8 @@ import { takeScene, type Session, type Take } from "../capture/scene.js";
 import { resolveSettings } from "../config.js";
 import type { Scenario } from "../scenario/model.js";
 import { loadScenario } from "../scenario/load.js";
-import { cardHtml, renderPng } from "../render/cards.js";
+import { still } from "../render/compositor.js";
+import { cardHtml } from "../render/stage.js";
 import { renderStoryboard, type Frame } from "../report/storyboard.js";
 import { describeAction } from "./describe.js";
 import { withBrowser, type Runtime } from "./shared.js";
@@ -20,7 +21,8 @@ export async function runCheckPass(rt: Runtime, browser: Browser, scenario: Scen
     if (only && !only.includes(scene.id)) continue;
     if (scene.type === "card") {
       const file = path.join(workDir, "check", `${scene.id}.png`);
-      await renderPng(browser, await cardHtml(scenario.theme, scene), file);
+      // Shown once its animations have played.
+      await still(browser, await cardHtml(scenario.theme, scene, 4000), { t: 2600 }, file);
       frames.push({ label: `${scene.id} · carton`, file });
       continue;
     }

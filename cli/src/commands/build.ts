@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { recordingArgs } from "../capture/browser.js";
 import { takeScene, type Session, type Take } from "../capture/scene.js";
 import { resolveSettings } from "../config.js";
 import { phrases } from "../scenario/model.js";
@@ -49,22 +50,25 @@ export async function buildCommand(rt: Runtime, file: string, opts: BuildOptions
     if (opts.check !== false) await runCheckPass(rt, browser, scenario, settings.workDir, opts.only);
     const takes = new Map<string, Take>();
     const session: Session = {};
-    for (const scene of scenario.scenes) {
-      if (scene.type !== "app") continue;
-      if (opts.only && !opts.only.includes(scene.id)) {
-        takes.set(scene.id, await previousTake(settings.workDir, scene.id));
-        continue;
+    // Recorded in a second browser, launched at the recording's pixel density.
+    await withBrowser(rt, settings.browserPath, async (recorder) => {
+      for (const scene of scenario.scenes) {
+        if (scene.type !== "app") continue;
+        if (opts.only && !opts.only.includes(scene.id)) {
+          takes.set(scene.id, await previousTake(settings.workDir, scene.id));
+          continue;
+        }
+        rt.out.step(`Tournage : ${scene.id}…`);
+        const take = await takeScene(recorder, scenario, scene, {
+          mode: "record",
+          dir: settings.workDir,
+          phraseMs: (key) => voices.get(key)?.durationMs,
+          signal: rt.signal,
+          session,
+        });
+        takes.set(scene.id, take);
       }
-      rt.out.step(`Tournage : ${scene.id}…`);
-      const take = await takeScene(browser, scenario, scene, {
-        mode: "record",
-        dir: settings.workDir,
-        phraseMs: (key) => voices.get(key)?.durationMs,
-        signal: rt.signal,
-        session,
-      });
-      takes.set(scene.id, take);
-    }
+    }, recordingArgs(scenario.app.scale));
     return compose(scenario, takes, voices, assembled, { browser, ffmpeg, workDir: settings.workDir, out: rt.out, signal: rt.signal });
   });
 

@@ -1,4 +1,4 @@
-import type { RawScenario, RawStep, Target, Theme } from "./schema.js";
+import type { RawScenario, RawStep, Target, Theme, Transition } from "./schema.js";
 import { ACTIONS } from "./schema.js";
 
 /** A step after normalisation: exactly one action, plus its phrase. */
@@ -12,18 +12,21 @@ export type Action =
   | { kind: "waitFor"; target: Target }
   | { kind: "wait"; ms: number };
 
-export type Step = { index: number; say?: string; action: Action };
+export type Step = { index: number; say?: string; zoom?: boolean | number; action: Action };
 
 export type CardScene = {
   type: "card";
   id: string;
-  card: "title" | "end" | "text";
+  card: "title" | "end" | "text" | "chapter";
+  transition?: Transition;
+  /** For a chapter card: its rank among chapter cards, from 1. */
+  number: number;
   heading: string;
   subheading?: string;
   say?: string;
 };
 
-export type AppScene = { type: "app"; id: string; chapter?: string; number: number; steps: Step[] };
+export type AppScene = { type: "app"; id: string; chapter?: string; number: number; transition?: Transition; steps: Step[] };
 
 export type Scene = CardScene | AppScene;
 
@@ -40,23 +43,24 @@ export type Scenario = {
 export function normaliseStep(raw: RawStep, index: number): Step {
   const name = ACTIONS.find((a) => raw[a] !== undefined);
   const say = raw.say;
+  const zoom = raw.zoom;
   switch (name) {
     case "goto":
-      return { index, say, action: { kind: "goto", url: raw.goto! } };
+      return { index, say, zoom, action: { kind: "goto", url: raw.goto! } };
     case "click":
-      return { index, say, action: { kind: "click", target: raw.click! } };
+      return { index, say, zoom, action: { kind: "click", target: raw.click! } };
     case "point":
-      return { index, say, action: { kind: "point", target: raw.point! } };
+      return { index, say, zoom, action: { kind: "point", target: raw.point! } };
     case "type":
-      return { index, say, action: { kind: "type", ...raw.type! } };
+      return { index, say, zoom, action: { kind: "type", ...raw.type! } };
     case "select":
-      return { index, say, action: { kind: "select", ...raw.select! } };
+      return { index, say, zoom, action: { kind: "select", ...raw.select! } };
     case "scroll":
-      return { index, say, action: { kind: "scroll", ...raw.scroll! } };
+      return { index, say, zoom, action: { kind: "scroll", ...raw.scroll! } };
     case "waitFor":
-      return { index, say, action: { kind: "waitFor", target: raw.waitFor! } };
+      return { index, say, zoom, action: { kind: "waitFor", target: raw.waitFor! } };
     case "wait":
-      return { index, say, action: { kind: "wait", ms: raw.wait! } };
+      return { index, say, zoom, action: { kind: "wait", ms: raw.wait! } };
     default:
       throw new Error("étape sans action : le schéma aurait dû la refuser");
   }

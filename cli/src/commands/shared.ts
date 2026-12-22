@@ -15,8 +15,8 @@ export type GlobalOptions = {
 export type Runtime = { out: Output; signal: AbortSignal; global: GlobalOptions };
 
 /** Opens a browser for the duration of `work`, and always closes it. */
-export async function withBrowser<T>(rt: Runtime, path: string | undefined, work: (b: Browser) => Promise<T>): Promise<T> {
-  const { browser, label } = await launchBrowser(path);
+export async function withBrowser<T>(rt: Runtime, path: string | undefined, work: (b: Browser) => Promise<T>, extraArgs: string[] = []): Promise<T> {
+  const { browser, label } = await launchBrowser(path, extraArgs);
   rt.out.detail(`navigateur : ${label}`);
   const close = () => void browser.close().catch(() => undefined);
   rt.signal.addEventListener("abort", close, { once: true });

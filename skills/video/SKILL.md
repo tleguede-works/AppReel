@@ -40,7 +40,7 @@ Obtiens, dans cet ordre, ce qui manque :
 2. **L'adresse de l'application** : un site en ligne, ou une adresse locale (`http://localhost:3000`) si l'application tourne sur la machine. Vérifie qu'elle répond avec `inspect <adresse>` avant d'aller plus loin.
 3. **Le public et le message** : à qui s'adresse la vidéo, et la phrase que le spectateur doit retenir.
 4. **Le parcours à montrer** : les 2 à 5 moments forts (promo) ou la tâche à accomplir de bout en bout (tutoriel).
-5. **L'habillage** : nom affiché, couleur principale, logo (chemin d'un fichier image). Par défaut : le nom de l'application et un habillage neutre.
+5. **L'habillage** : nom affiché, couleur principale, logo (chemin d'un fichier image), et la musique (composée par appreel par défaut, aucune, ou un fichier dont la personne a les droits). Par défaut : le nom de l'application, un habillage neutre et la musique composée. Caméra, curseur, transitions et bruitages sont automatiques : ne pose pas de question à leur sujet.
 6. **La voix** : par défaut `fr-FR-DeniseNeural`, voix féminine française. Pour une voix masculine ou une autre langue, `voices --lang fr` (ou `en`, `es`…) donne la liste ; par exemple `fr-FR-YvesNeural` (masculine). La liste du service est parfois incomplète : la voix par défaut fonctionne même si elle n'y figure pas.
 
 Points à signaler pendant l'entretien, sans bloquer :
@@ -55,7 +55,7 @@ Récapitule en quelques lignes (type, adresse, public, message, parcours, habill
 
 Délègue à l'agent `appreel:scenariste` l'exploration et la proposition de découpage. Donne-lui : le récapitulatif validé, la commande appreel à utiliser (`appreel`, ou la forme complète si tu as dû t'en servir), le chemin du format (`${CLAUDE_PLUGIN_ROOT}/skills/video/reference/scenario.md`), le dossier de travail (`videos/<nom-court>/` dans le projet, ou le dossier courant s'il n'y a pas de projet), et la consigne de **proposer seulement**, sans écrire de fichier.
 
-Montre à la personne le découpage rendu, sous forme lisible : chaque scène avec ce qu'on voit et ce que dit la voix, et la durée estimée. Intègre ses retours. Ne passe à la suite qu'avec son accord.
+Montre à la personne le découpage rendu, sous forme lisible : les cartons avec leur texte à l'écran, chaque scène avec son bandeau, ce qu'on voit et ce que dit la voix, et la durée estimée. Vérifie qu'il raconte quelque chose : une accroche, des bénéfices (promo) ou des étapes nommées (tutoriel), une fin qui dit quoi retenir. Sinon, renvoie-le au scénariste avant de le montrer. Intègre ses retours. Ne passe à la suite qu'avec son accord.
 
 ## 4. Écriture et vérification
 
@@ -65,7 +65,7 @@ Quand `check` passe, ouvre `.appreel/storyboard.png` et montre-le à la personne
 
 ## 5. Tournage
 
-Lance `build scenario.yaml --json -q` en arrière-plan s'il le permet : il dure de 1 à 4 minutes selon la longueur. Codes de sortie :
+Lance `build scenario.yaml --json -q` en arrière-plan s'il le permet : il dure de 3 à 8 minutes selon la longueur, car chaque image du montage est composée une à une. Codes de sortie :
 
 | Code | Sens | Que faire |
 | --- | --- | --- |
