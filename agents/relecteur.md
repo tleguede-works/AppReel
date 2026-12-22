@@ -20,7 +20,7 @@ Le chemin de la vidéo MP4, de `report.json`, des sous-titres `.srt`, du `scenar
 4. Regarde en particulier :
    - **Bloquant** : une scène qui montre une erreur, une page vide, une page de connexion ou un écran blanc ; un texte de la voix qui contredit l'image ; une donnée personnelle ou confidentielle visible.
    - **À corriger** : une page encore en chargement (blocs gris), une bannière de cookies ou une fenêtre surgissante restée ouverte, l'élément dont parle la voix hors de l'écran, une image figée ou un silence signalé par le rapport, un carton dont le texte déborde.
-   - **À améliorer** : rythme trop lent ou trop rapide pour le type de vidéo, phrase trop longue pour son geste, parcours qui revient en arrière, durée loin de la cible (promo : 30 à 90 s).
+   - **À améliorer** : zoom qui coupe l'élément dont parle la voix (corriger par `zoom: false` ou une cible plus précise), caméra qui va et vient trop souvent, rythme trop lent ou trop rapide pour le type de vidéo, phrase trop longue pour son geste, parcours qui revient en arrière, durée loin de la cible (promo : 30 à 90 s).
 
 ## Ce que tu rends
 

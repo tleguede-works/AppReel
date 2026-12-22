@@ -40,7 +40,7 @@ Obtiens, dans cet ordre, ce qui manque :
 2. **L'adresse de l'application** : un site en ligne, ou une adresse locale (`http://localhost:3000`) si l'application tourne sur la machine. Vérifie qu'elle répond avec `inspect <adresse>` avant d'aller plus loin.
 3. **Le public et le message** : à qui s'adresse la vidéo, et la phrase que le spectateur doit retenir.
 4. **Le parcours à montrer** : les 2 à 5 moments forts (promo) ou la tâche à accomplir de bout en bout (tutoriel).
-5. **L'habillage** : nom affiché, couleur principale, logo (chemin d'un fichier image). Par défaut : le nom de l'application et un habillage neutre.
+5. **L'habillage** : nom affiché, couleur principale, logo (chemin d'un fichier image), et la musique (composée par appreel par défaut, aucune, ou un fichier dont la personne a les droits). Par défaut : le nom de l'application, un habillage neutre et la musique composée. Caméra, curseur, transitions et bruitages sont automatiques : ne pose pas de question à leur sujet.
 6. **La voix** : par défaut `fr-FR-DeniseNeural`, voix féminine française. Pour une voix masculine ou une autre langue, `voices --lang fr` (ou `en`, `es`…) donne la liste ; par exemple `fr-FR-YvesNeural` (masculine). La liste du service est parfois incomplète : la voix par défaut fonctionne même si elle n'y figure pas.
 
 Points à signaler pendant l'entretien, sans bloquer :

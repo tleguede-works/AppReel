@@ -25,7 +25,8 @@
     "dev": "tsx src/index.ts",
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "demo": "tsx tests/demo.ts"
   },
   "private": true,
   "dependencies": {

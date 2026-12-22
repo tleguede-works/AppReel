@@ -16,6 +16,8 @@ export type ActionName = (typeof ACTIONS)[number];
 const stepSchema = z
   .strictObject({
     say: z.string().min(1).optional(),
+    /** Camera on this step: false keeps the whole page, a number forces the zoom level. */
+    zoom: z.union([z.boolean(), z.number().min(1).max(2.5)]).optional(),
     goto: z.string().min(1).optional(),
     click: targetSchema.optional(),
     point: targetSchema.optional(),
@@ -43,9 +45,15 @@ const stepSchema = z
   });
 export type RawStep = z.infer<typeof stepSchema>;
 
+/** Transitions into a scene; the template picks one when the scene names none. */
+export const TRANSITIONS = ["fade", "push", "slide", "zoom", "wipe", "circle", "black"] as const;
+export type Transition = (typeof TRANSITIONS)[number];
+const transition = z.enum(TRANSITIONS).optional();
+
 const cardSceneSchema = z.strictObject({
-  card: z.enum(["title", "end", "text"]),
+  card: z.enum(["title", "end", "text", "chapter"]),
   id: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  transition,
   heading: z.string().min(1),
   subheading: z.string().optional(),
   say: z.string().min(1).optional(),
@@ -54,6 +62,7 @@ const cardSceneSchema = z.strictObject({
 const appSceneSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/, "identifiant en minuscules, chiffres et tirets"),
   chapter: z.string().min(1).optional(),
+  transition,
   steps: z.array(stepSchema).min(1),
 });
 
@@ -81,6 +90,18 @@ export const themeSchema = z.strictObject({
       files: z.array(z.strictObject({ family: z.string(), path: z.string(), weight: z.string().optional() })).default([]),
     })
     .prefault({}),
+  /** How the application is framed: a browser window on a backdrop, a plain window, or full frame. */
+  window: z.enum(["browser", "plain", "none"]).default("browser"),
+  music: z
+    .strictObject({
+      /** auto: a track composed by appreel for the video; none: no music; otherwise an audio file. */
+      track: z.string().default("auto"),
+      /** Level relative to the default: 0.5 halves it, 2 doubles it. */
+      volume: z.number().min(0).max(4).default(1),
+    })
+    .prefault({}),
+  /** Clicks, keystrokes and transition whooshes. */
+  sounds: z.boolean().default(true),
 });
 export type Theme = z.infer<typeof themeSchema>;
 
@@ -98,6 +119,8 @@ export const scenarioSchema = z.strictObject({
     viewport: z
       .strictObject({ width: z.int().min(320).max(3840), height: z.int().min(320).max(2160) })
       .default({ width: 1600, height: 900 }),
+    /** Pixel density of the recording: 2 films a 1600×900 page at 3200×1800, so zooms stay sharp. */
+    scale: z.number().min(1).max(3).default(2),
     locale: z.string().optional(),
     setup: z
       .strictObject({

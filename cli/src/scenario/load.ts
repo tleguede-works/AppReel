@@ -26,15 +26,17 @@ export async function loadScenario(file: string): Promise<Scenario> {
   const theme = await loadTheme(data.theme, dir);
   let cardCount = 0;
   let appCount = 0;
+  let chapterCount = 0;
   const ids = new Set<string>();
   const scenes: Scene[] = data.scenes.map((s) => {
     let scene: Scene;
     if ("card" in s) {
       cardCount += 1;
-      scene = { type: "card", id: s.id ?? `card-${cardCount}`, card: s.card, heading: s.heading, subheading: s.subheading, say: s.say };
+      if (s.card === "chapter") chapterCount += 1;
+      scene = { type: "card", id: s.id ?? `card-${cardCount}`, card: s.card, number: s.card === "chapter" ? chapterCount : 0, transition: s.transition, heading: s.heading, subheading: s.subheading, say: s.say };
     } else {
       appCount += 1;
-      scene = { type: "app", id: s.id, chapter: s.chapter, number: appCount, steps: s.steps.map(normaliseStep) };
+      scene = { type: "app", id: s.id, chapter: s.chapter, number: appCount, transition: s.transition, steps: s.steps.map(normaliseStep) };
       if (scene.steps[0]?.action.kind !== "goto") {
         throw new AppError(
           ExitCode.Usage,
@@ -74,6 +76,7 @@ function resolveThemePaths(theme: Theme, dir: string): Theme {
     ...theme,
     logo: theme.logo ? path.resolve(dir, theme.logo) : undefined,
     fonts: { ...theme.fonts, files: theme.fonts.files.map((f) => ({ ...f, path: path.resolve(dir, f.path) })) },
+    music: { ...theme.music, track: ["auto", "none"].includes(theme.music.track) ? theme.music.track : path.resolve(dir, theme.music.track) },
   };
 }
 

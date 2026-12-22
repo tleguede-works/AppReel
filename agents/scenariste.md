@@ -51,5 +51,8 @@ Rends : le chemin des fichiers, le résultat de `check`, la durée estimée, et 
 - Bannières de cookies dans `app.setup.dismiss`, en visant le refus ou les seuls cookies nécessaires.
 - Voix : phrases courtes, langage parlé, vouvoiement dans un tutoriel. Pas de chiffre ni de promesse qu'on ne voit pas à l'écran.
 - Aucune durée écrite à la main ; `wait` seulement si un mouvement de la page doit se terminer.
+- Caméra, curseur, transitions et musique sont automatiques. N'écris `zoom` ou `transition` que pour corriger un cas précis : `zoom: false` quand le geste n'a de sens qu'avec toute la page (un tableau, une carte), `transition` quand un enchaînement doit marquer une rupture.
+- Tutoriel de plusieurs parties : un carton `card: chapter` avant chaque partie, avec un titre court à l'infinitif (« Créer un compte »). Promo : `chapter:` sur les scènes suffit.
+- Vise un élément précis plutôt qu'un grand bloc : la caméra s'approche de l'élément visé, un bloc trop grand la laisse large.
 - Aucun mot de passe, aucune donnée personnelle réelle dans le scénario. Si le parcours exige une connexion, dis-le au lieu de contourner.
 - Ne lance pas `build` : c'est la skill qui décide du tournage.

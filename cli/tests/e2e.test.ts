@@ -45,12 +45,15 @@ describe.skipIf(process.env.APPREEL_SKIP_E2E === "1")("appreel de bout en bout",
   it("arrête check en moins de 15 s, code 3, sur un élément introuvable", async () => {
     const broken = path.join(dir, "casse.yaml");
     await writeFile(broken, (await readFile(scenario, "utf8")).replace("name: Réserver", "name: Payer maintenant"), "utf8");
-    const started = Date.now();
-    const r = await run(["check", broken], dir);
+    // Timed from the CLI's first message: starting `npx tsx` alone can take several seconds.
+    let started = 0;
+    const child = run(["check", broken], dir);
+    child.stderr?.once("data", () => (started = Date.now()));
+    const r = await child;
     expect(r.exitCode).toBe(3);
     expect(r.stderr).toMatch(/Scène « logement », étape 4/);
     expect(r.stdout).toBe("");
-    expect(Date.now() - started).toBeLessThan(15_000 + 10_000);
+    expect(Date.now() - started).toBeLessThan(25_000);
   }, 60_000);
 
   it("sépare résultat et messages, et respecte les codes d'usage", async () => {

@@ -28,27 +28,43 @@ scenes: [...]
 
 ## Scènes
 
-**Carton** (image fixe avec texte, voix possible) :
+**Carton** (plein écran animé : les mots du titre montent un à un, voix possible) :
 
 ```yaml
-- card: title            # title (ouverture), end (fin) ou text (intermédiaire)
+- card: title            # title (ouverture), chapter (entre deux parties), text (intermédiaire) ou end (fin, logo)
   heading: Trouver un logement en une minute.
   subheading: Une ligne de plus, facultative.
   say: Voyons comment trouver un logement en une minute.
+  transition: zoom       # facultatif : comment on arrive sur cette scène
 ```
+
+Un carton `chapter` affiche un grand numéro (01, 02…) et le titre de la partie : c'est le carton de transition entre deux parties d'un tutoriel. En promo, préférer le bandeau `chapter:` des scènes, plus court.
 
 **Scène d'application** (filmée) :
 
 ```yaml
 - id: recherche                  # minuscules, chiffres, tirets ; unique
-  chapter: Choisir sa destination # bandeau affiché au début de la scène (facultatif)
+  chapter: Choisir sa destination # bandeau animé au début de la scène (facultatif)
+  transition: push               # facultatif
   steps:
     - goto: /                    # obligatoire en première étape
     - type: { target: { role: searchbox, name: Destination }, text: Lisbonne }
       say: On saisit la destination.
+    - click: { role: button, name: Rechercher }
+      zoom: false                # facultatif : garder la page entière sur ce geste
 ```
 
 Chaque étape a **une seule** action et, au plus, une phrase `say`.
+
+## Mise en scène automatique
+
+Rien à écrire : appreel monte la vidéo comme un monteur.
+
+- **Caméra** : chaque scène s'ouvre sur la fenêtre entière, puis la caméra s'approche doucement de l'élément visé par `click`, `point`, `type` et `select`, suit le curseur d'un élément à l'autre et recule pendant un chargement ou un défilement. `zoom: false` sur une étape garde la vue large ; `zoom: 1.4` force le grossissement (1 à 2,5).
+- **Curseur** : une flèche qui suit une trajectoire courbe, ralentit à l'arrivée, marque un temps avant de cliquer ; chaque clic l'enfonce et laisse une onde. La frappe suit un rythme irrégulier, comme une personne.
+- **Habillage** : l'application tourne dans une fenêtre de navigateur posée sur un fond aux couleurs du thème (`window` dans le thème).
+- **Transitions** : choisies par le modèle (promo : `zoom` après un carton, `push` entre deux scènes ; tutoriel : `fade`) ; `black` avant le carton de fin. `transition:` sur une scène la remplace : `fade`, `push`, `slide`, `zoom`, `wipe`, `circle`, `black`.
+- **Son** : musique de fond composée pour la durée de la vidéo, baissée automatiquement sous la voix ; bruits de clic, de frappe et de transition. Réglables dans le thème (`music`, `sounds`).
 
 ## Actions
 
@@ -113,6 +129,11 @@ fonts:
   body: "'Segoe UI', Roboto, Arial, sans-serif"
   files:                               # polices à embarquer (facultatif)
     - { family: "Ma Police", path: ./fonts/ma-police.woff2 }
+window: browser                        # browser (fenêtre avec barre d'adresse), plain (sans barre) ou none (plein cadre)
+music:
+  track: auto                          # auto (composée par appreel), none, ou un fichier audio dont vous avez les droits
+  volume: 1                            # 0,5 la divise par deux, 2 la double
+sounds: true                           # clics, frappes, souffles de transition
 ```
 
 ## Fichiers produits
